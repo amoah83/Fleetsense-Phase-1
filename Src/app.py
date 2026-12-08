@@ -11,6 +11,10 @@ st.set_page_config(
 
 st.title("🚕 FleetSense")
 st.caption("NYC Yellow Taxi - Jan 2024 - USD ($)")
+search_term = st.text_input("Search fleet / city")
+if not search_term or not search_term.strip():
+    st.warning('Please type a search term first.')
+    st.stop()
 
 URL = "https://d37ci6vzurychx.cloudfront.net/"
 URL += "trip-data/yellow_tripdata_2024-01.parquet"
